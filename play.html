@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>with Particles</title>
+    <style> </style>
+    <link rel="stylesheet" href="play.css">
+</head>
+
+<body>
+    
+    <!------------------- Particles.js container ----------------->
+    <div id="particles-js"></div>
+
+    <!--=================== Game content =========================================-->
+    <div id="game-container">
+        
+        <div id="stack-containar">
+            <!-- צורה -->
+            <div id="shapes-stack">
+                <h2>Shape</h2>
+            </div>
+            <!-- צבע -->
+            <div id="colors-stack">
+                <h2>Color</h2>
+            </div>
+            <!-- טיימר -->
+            <div class="timer-container">
+                <svg class="circle" viewBox="0 0 100 100">
+                    <circle class="circle-background" cx="50" cy="50" r="45"/>
+                    <circle class="circle-foreground" cx="50" cy="50" r="45"/>
+                </svg>
+                <div class="timer-text">5</div>
+            </div>
+        </div>
+        <!-- ניקוד -->
+        <div id="score">
+            <h2>Score: <span id="score-value">0</span></h2>
+        </div>
+        <div id="image-array">
+            <h2>Image Array</h2>
+            <!-- Images from the array will be displayed here -->
+        </div>
+    </div>
+        <!-- שמע -->
+        <audio id="successSound" src="ring/success.mp3"></audio>
+        <audio id="failureSound" src="ring/failure.mp3"></audio>
+ 
+    </div>
+    <!-- <script src="http://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <script src="http://threejs.org/examples/js/libs/stats.min.js"></script> -->
+    <script src="play.js"></script>
+   
+</body>
+
+</html>

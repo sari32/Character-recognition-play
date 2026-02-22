@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration Form</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-image: url('img/opening.jpg');
+            /* Replace with your image URL */
+            background-size: 100% 100%;
+            /* Stretch the image to fit both width and height */
+            background-position: center;
+            /* Center the image */
+            background-repeat: no-repeat;
+            /* Prevent image repetition */
+            color: rgb(255, 255, 255);
+        }
+
+        .form-container {
+            /* background: rgba(255, 255, 255, 0.8); Semi-transparent background for readability */
+            padding: 20px;
+            border-radius: 8px;
+            width: 100%;
+            max-width: 400px;
+            margin-top: 20%;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .form-group input[type="text"] {
+            width: 100%;
+            padding: 8px;
+            box-sizing: border-box;
+            border: 2px solid #64522e;
+            border-radius: 4px;
+            background-color: transparent;
+            /* Make input background transparent */
+            color: #333;
+            /* Text color to make sure text is readable */
+        }
+
+        .form-group input[type="text"]::placeholder {
+            color: #666;
+            /* Placeholder text color for better visibility */
+        }
+
+        /* .form-group a img {
+            width: 100%; 
+            cursor: pointer;
+        } */
+        #confirmationMessage {
+            margin-top: 15px;
+            color: green;
+        }
+
+        .button {
+            width: 70%;
+            margin-left: 15%;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="form-container">
+        <h2>Registration Form</h2>
+        <form id="registrationForm" action="play.html" method="GET">
+            <div class="form-group">
+                <label for="name">Name:</label>
+                <input type="text" id="name" name="name" required>
+            </div>
+            <div class="form-group">
+                <label for="code">Code:</label>
+                <input type="text" id="code" name="code" required>
+            </div>
+
+            <div class="form-group">
+                <input type="image" src="img/start.png" alt="Submit" class="button" />
+            </div>
+        </form>
+
+    </div>
+
+    <script>
+        const btn = document.querySelector('.button')
+        const inpCode = document.querySelector('.code')
+
+        btn.addEventListener('click', saveUser)
+        code.addEventListener('keydown', saveUser)
+
+        function isPasswordStrong(password) {
+            const minLength = 8; // אורך מינימלי לסיסמה
+            const hasUpperCase = /[A-Z]/.test(password); // בודקת אם יש אות גדולה
+            const hasLowerCase = /[a-z]/.test(password); // בודקת אם יש אות קטנה
+            const hasNumbers = /\d/.test(password); // בודקת אם יש מספרים
+            const hasSpecialChars = /[!@#$%^&*(),.?":{}|<>]/.test(password); // בודקת אם יש תווים מיוחדים
+
+            // מחזירה true אם כל התנאים מתקיימים
+            return password.length >= minLength &&
+                hasUpperCase &&
+                hasLowerCase &&
+                hasNumbers &&
+                hasSpecialChars;
+        }
+
+
+
+        //localStorage המרת ה
+        let arrUsers = JSON.parse(localStorage.getItem('dataUsers')) || []
+        let user = localStorage.getItem('player') || null
+
+
+
+        //שמירת שם משתמש וסיסמא
+        function saveUser(e) {
+            let nameUser = document.querySelector('#name').value; //שם משתמש
+            let codeUser = document.querySelector('#code').value; //סיסמא
+            if (e.key == 'Enter' || e.type == 'click') {  // על מה התבצע האירוע
+                if (nameUser != "" && codeUser != ""&&isPasswordStrong(codeUser)) {
+                    let i = arrUsers.findIndex(x => x.name === nameUser && x.code === codeUser);// בדיקה האם המשתמש קיים
+                    if (i == -1) {
+                        arrUsers.push({ "name": nameUser, "code": codeUser })
+                        localStorage.setItem('dataUsers', JSON.stringify(arrUsers))
+                        alert("נוסף בהצלחה")
+                        
+                    }
+                    else {
+                        alert("כבר קיים")
+                    }
+                    localStorage.setItem('player', nameUser) //שמירת שם השחקן הנוכחי
+                }
+            }
+        }
+
+    </script>
+</body>
+
+</html>
